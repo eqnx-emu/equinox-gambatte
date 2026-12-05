@@ -571,7 +571,9 @@ static void run(const std::optional<LaunchArgs>& args, bool showFps, SDL_Window*
         return;
     }
     input.init();
-    if (!view.init(video.renderer())) std::fprintf(stderr, "menu text unavailable\n");
+    constexpr Room kRoom{"GBC", {0xff, 0x7a, 0xa8, 255}, {0xff, 0x8c, 0xb5, 255}, {0xee, 0x5f, 0x92, 255},
+                         {0x33, 0x06, 0x1a, 255}};
+    if (!view.init(video.renderer(), kRoom)) std::fprintf(stderr, "menu text unavailable\n");
 
     if (!args) {
         showError(video, input, view, Str::OpenFromEquinox, false);
@@ -628,9 +630,9 @@ int main(int argc, char** argv) {
         if (nxlinkStdio() < 0) socketExit();
     }
 
-    // The shader filters are read from romfs; without it the game still runs, unfiltered.
+    // The shader filters and the menu fonts are read from romfs; the game runs without it.
     const bool romfs = R_SUCCEEDED(romfsInit());
-    if (!romfs) std::fprintf(stderr, "romfsInit failed: shader filters are off\n");
+    if (!romfs) std::fprintf(stderr, "romfsInit failed: no shader filters, system font in the menu\n");
 
     std::optional<LaunchArgs> args;
     try {
