@@ -42,6 +42,9 @@ if (EQX_HOST_TESTS)
     find_package(Threads REQUIRED)
     target_link_libraries(eqx_tests PRIVATE Threads::Threads)
     target_compile_definitions(eqx_tests PRIVATE EQX_ROMFS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/romfs")
+    # The launch lines Equinox writes, shared with Equinox's LaunchLine tests.
+    target_compile_definitions(eqx_tests PRIVATE
+        EQX_LAUNCH_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/launch_contract_v1.tsv")
     add_test(NAME eqx_tests COMMAND eqx_tests)
 endif ()
 
